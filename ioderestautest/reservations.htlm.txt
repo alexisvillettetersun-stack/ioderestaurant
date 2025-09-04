@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Réserver — IODÉ</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Réservez une table chez IODÉ à Agen. Choisissez date, heure et nombre de couverts."/>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">IODÉ</a>
+    <nav class="nav">
+      <a href="menu.html">La carte</a>
+      <a href="reservations.html" class="btn active">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="card narrow">
+    <h1>Réserver une table</h1>
+    <p class="muted">Remplissez le formulaire — vous recevrez une confirmation par email.</p>
+
+    <form id="reservation-form" action="api/reserve.php" method="POST" novalidate>
+      <div class="grid-2">
+        <label>
+          <span>Nom complet*</span>
+          <input name="name" type="text" required maxlength="100" />
+        </label>
+        <label>
+          <span>Téléphone ou email*</span>
+          <input name="email" type="text" required />
+        </label>
+      </div>
+
+      <div class="grid-3">
+        <label>
+          <span>Couverts*</span>
+          <input name="guests" type="number" min="1" max="20" value="2" required />
+        </label>
+        <label>
+          <span>Date*</span>
+          <input id="date" name="date" type="date" required />
+        </label>
+        <label>
+          <span>Heure*</span>
+          <select id="time" name="time" required></select>
+        </label>
+      </div>
+
+      <label>
+        <span>Remarques (allergies, occasion…)</span>
+        <textarea name="notes" rows="3"></textarea>
+      </label>
+
+      <!-- honeypot anti-spam -->
+      <input type="text" name="company" class="hp" autocomplete="off" />
+
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Envoyer ma demande</button>
+        <div id="reservation-status" class="muted" aria-live="polite"></div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div><strong>IODÉ</strong> — Agen</div>
+    <div><a href="menu.html">La carte</a></div>
+    <div>© <span id="year"></span> IODÉ</div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
